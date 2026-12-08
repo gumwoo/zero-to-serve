@@ -1,0 +1,9 @@
+pt-s10 run1 create->start 1 start->ready 10 started True
+pt-s1 run1 create->start 1 start->ready 0 started True
+pt-nostartup run1 create->start 3 start->ready 1 started True
+pt-s10 run2 create->start 1 start->ready 10 started True
+pt-s1 run2 create->start 1 start->ready 1 started True
+pt-nostartup run2 create->start 0 start->ready 0 started True
+pt-s10 run3 create->start 0 start->ready 10 started True
+pt-s1 run3 create->start 0 start->ready 1 started True
+pt-nostartup run3 create->start 0 start->ready 0 started True

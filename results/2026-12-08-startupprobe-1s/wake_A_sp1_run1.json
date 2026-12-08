@@ -1,0 +1,197 @@
+{
+ "summary": {
+  "start_utc": "01:18:39",
+  "sent": 22,
+  "first200_done": 21.33,
+  "first_req": {
+   "i": 0,
+   "sent": 0.0,
+   "done": 0.24,
+   "lat": 0.24,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  "codes": {
+   "200": 1,
+   "503": 21
+  }
+ },
+ "requests": [
+  {
+   "i": 0,
+   "sent": 0.0,
+   "done": 0.24,
+   "lat": 0.24,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 1,
+   "sent": 1.01,
+   "done": 1.06,
+   "lat": 0.05,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 2,
+   "sent": 2.02,
+   "done": 2.1,
+   "lat": 0.08,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 3,
+   "sent": 3.03,
+   "done": 3.09,
+   "lat": 0.06,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 4,
+   "sent": 4.04,
+   "done": 4.06,
+   "lat": 0.03,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 5,
+   "sent": 5.05,
+   "done": 5.14,
+   "lat": 0.09,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 6,
+   "sent": 6.06,
+   "done": 6.08,
+   "lat": 0.02,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 7,
+   "sent": 7.06,
+   "done": 7.53,
+   "lat": 0.46,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 8,
+   "sent": 8.07,
+   "done": 8.31,
+   "lat": 0.24,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 9,
+   "sent": 9.08,
+   "done": 9.46,
+   "lat": 0.38,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 10,
+   "sent": 10.09,
+   "done": 10.16,
+   "lat": 0.07,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 11,
+   "sent": 11.1,
+   "done": 11.17,
+   "lat": 0.08,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 12,
+   "sent": 12.1,
+   "done": 12.13,
+   "lat": 0.03,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 13,
+   "sent": 13.11,
+   "done": 13.37,
+   "lat": 0.26,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 14,
+   "sent": 14.12,
+   "done": 14.14,
+   "lat": 0.02,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 15,
+   "sent": 15.13,
+   "done": 15.43,
+   "lat": 0.3,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 16,
+   "sent": 16.14,
+   "done": 16.17,
+   "lat": 0.03,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 17,
+   "sent": 17.15,
+   "done": 17.18,
+   "lat": 0.03,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 18,
+   "sent": 18.16,
+   "done": 18.26,
+   "lat": 0.1,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 19,
+   "sent": 19.17,
+   "done": 19.2,
+   "lat": 0.03,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 20,
+   "sent": 20.19,
+   "done": 20.21,
+   "lat": 0.02,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 21,
+   "sent": 21.2,
+   "done": 21.33,
+   "lat": 0.13,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-60c10b7f-eba6-5f57-8781-1cabacc6cfc3-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  }
+ ]
+}

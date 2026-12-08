@@ -1,0 +1,197 @@
+{
+ "apiVersion": "apps/v1",
+ "kind": "Deployment",
+ "metadata": {
+  "name": "pt-s10",
+  "namespace": "tenant-a"
+ },
+ "spec": {
+  "replicas": 0,
+  "selector": {
+   "matchLabels": {
+    "app": "pt-s10"
+   }
+  },
+  "template": {
+   "metadata": {
+    "labels": {
+     "app": "pt-s10"
+    }
+   },
+   "spec": {
+    "containers": [
+     {
+      "args": [
+       "--port",
+       "8000",
+       "--model",
+       "facebook/opt-125m",
+       "--mode",
+       "random",
+       "--force-dummy-tokenizer",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "command": [
+       "/app/llm-d-inference-sim"
+      ],
+      "env": [
+       {
+        "name": "KSERVE_KV_TRANSFER_ARGS"
+       },
+       {
+        "name": "HOME",
+        "value": "/home"
+       },
+       {
+        "name": "VLLM_LOGGING_LEVEL",
+        "value": "INFO"
+       },
+       {
+        "name": "HF_HUB_CACHE",
+        "value": "/models"
+       }
+      ],
+      "image": "ghcr.io/llm-d/llm-d-inference-sim-dev:1d5ad96",
+      "imagePullPolicy": "IfNotPresent",
+      "lifecycle": {
+       "preStop": {
+        "exec": {
+         "command": [
+          "/bin/sleep",
+          "15"
+         ]
+        }
+       }
+      },
+      "livenessProbe": {
+       "failureThreshold": 10,
+       "httpGet": {
+        "path": "/health",
+        "port": 8000,
+        "scheme": "HTTP"
+       },
+       "periodSeconds": 10,
+       "successThreshold": 1,
+       "timeoutSeconds": 1
+      },
+      "name": "main",
+      "ports": [
+       {
+        "containerPort": 8000,
+        "protocol": "TCP"
+       }
+      ],
+      "readinessProbe": {
+       "failureThreshold": 2,
+       "httpGet": {
+        "path": "/health",
+        "port": 8000,
+        "scheme": "HTTP"
+       },
+       "periodSeconds": 1,
+       "successThreshold": 1,
+       "timeoutSeconds": 1
+      },
+      "resources": {
+       "limits": {
+        "cpu": "1",
+        "memory": "2Gi"
+       },
+       "requests": {
+        "cpu": "200m",
+        "memory": "256Mi"
+       }
+      },
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       },
+       "readOnlyRootFilesystem": false,
+       "runAsGroup": 65532,
+       "runAsNonRoot": true,
+       "runAsUser": 65532,
+       "seccompProfile": {
+        "type": "RuntimeDefault"
+       }
+      },
+      "startupProbe": {
+       "failureThreshold": 60,
+       "httpGet": {
+        "path": "/health",
+        "port": 8000,
+        "scheme": "HTTP"
+       },
+       "periodSeconds": 10,
+       "successThreshold": 1,
+       "timeoutSeconds": 1
+      },
+      "terminationMessagePath": "/dev/termination-log",
+      "terminationMessagePolicy": "FallbackToLogsOnError",
+      "volumeMounts": [
+       {
+        "mountPath": "/home",
+        "name": "home"
+       },
+       {
+        "mountPath": "/tmp",
+        "name": "tmp-dir"
+       },
+       {
+        "mountPath": "/dev/shm",
+        "name": "dshm"
+       },
+       {
+        "mountPath": "/models",
+        "name": "model-cache"
+       },
+       {
+        "mountPath": "/var/run/kserve/tls",
+        "name": "tls-certs",
+        "readOnly": true
+       }
+      ]
+     }
+    ],
+    "dnsPolicy": "ClusterFirst",
+    "restartPolicy": "Always",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "terminationGracePeriodSeconds": 60,
+    "volumes": [
+     {
+      "emptyDir": {},
+      "name": "home"
+     },
+     {
+      "emptyDir": {
+       "medium": "Memory",
+       "sizeLimit": "1Gi"
+      },
+      "name": "dshm"
+     },
+     {
+      "emptyDir": {},
+      "name": "model-cache"
+     },
+     {
+      "emptyDir": {},
+      "name": "tmp-dir"
+     },
+     {
+      "name": "tls-certs",
+      "secret": {
+       "defaultMode": 420,
+       "secretName": "sim-opt-kserve-self-signed-certs"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

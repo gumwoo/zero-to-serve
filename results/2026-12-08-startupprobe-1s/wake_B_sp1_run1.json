@@ -1,0 +1,140 @@
+{
+ "summary": {
+  "start_utc": "01:19:50",
+  "sent": 15,
+  "first200_done": 14.43,
+  "first_req": {
+   "i": 0,
+   "sent": 0.0,
+   "done": 14.45,
+   "lat": 14.45,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-023f0a2c-0222-5d28-af00-611427d0a70c-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  "codes": {
+   "200": 15
+  }
+ },
+ "requests": [
+  {
+   "i": 0,
+   "sent": 0.0,
+   "done": 14.45,
+   "lat": 14.45,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-023f0a2c-0222-5d28-af00-611427d0a70c-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 1,
+   "sent": 1.01,
+   "done": 14.56,
+   "lat": 13.55,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-56fa0fd5-cd5b-57c3-a891-5a82fa298125-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 2,
+   "sent": 2.02,
+   "done": 14.45,
+   "lat": 12.43,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-5f60a7df-299f-5fd9-8702-55b10970d466-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 3,
+   "sent": 3.03,
+   "done": 14.5,
+   "lat": 11.46,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-c7a56075-707e-512b-a72a-3ab6d51597b1-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 4,
+   "sent": 4.04,
+   "done": 14.49,
+   "lat": 10.45,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-8528759d-f852-5899-a1a9-074f5c32a427-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 5,
+   "sent": 5.06,
+   "done": 14.53,
+   "lat": 9.47,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-4d989ea7-9656-5579-908e-e609ffa73b4a-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 6,
+   "sent": 6.07,
+   "done": 14.46,
+   "lat": 8.39,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-b5762c50-89b1-55f2-b66e-9cf244aea363-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 7,
+   "sent": 7.08,
+   "done": 14.43,
+   "lat": 7.35,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-5eddbeaf-8809-5270-98a9-febb2a3f08dd-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 8,
+   "sent": 8.09,
+   "done": 14.49,
+   "lat": 6.4,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-4f315163-3fbe-5083-817e-584493b2d01f-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 9,
+   "sent": 9.09,
+   "done": 14.53,
+   "lat": 5.44,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-d7d108ad-eb9f-5c55-a6e0-2d507e707209-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 10,
+   "sent": 10.09,
+   "done": 14.52,
+   "lat": 4.43,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-e5e3b877-b6bc-527d-8cd0-58d88be92380-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 11,
+   "sent": 11.11,
+   "done": 14.48,
+   "lat": 3.37,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-0fab2f56-d181-5047-95c9-55c084033aba-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 12,
+   "sent": 12.12,
+   "done": 14.45,
+   "lat": 2.33,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-6f6b641d-2407-5b16-beb2-32cca3148229-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 13,
+   "sent": 13.13,
+   "done": 14.51,
+   "lat": 1.38,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-eefad9be-e367-5e24-9bea-621aed19c5f2-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 14,
+   "sent": 14.15,
+   "done": 14.53,
+   "lat": 0.38,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-90cd70ff-fd3b-55b2-99d6-50d38620e956-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "summary": {
+  "start_utc": "01:23:58",
+  "sent": 7,
+  "first200_done": 6.84,
+  "first_req": {
+   "i": 0,
+   "sent": 0.0,
+   "done": 6.85,
+   "lat": 6.85,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-441929db-a02e-5fbd-a81f-647d9ec03a2e-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  "codes": {
+   "200": 7
+  }
+ },
+ "requests": [
+  {
+   "i": 0,
+   "sent": 0.0,
+   "done": 6.85,
+   "lat": 6.85,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-441929db-a02e-5fbd-a81f-647d9ec03a2e-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 1,
+   "sent": 1.0,
+   "done": 6.85,
+   "lat": 5.85,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-47531219-6543-5c6d-922b-2554284103c2-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 2,
+   "sent": 2.02,
+   "done": 6.85,
+   "lat": 4.84,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-5f1244f6-a631-5e60-86f5-dc33648dc26b-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 3,
+   "sent": 3.03,
+   "done": 6.84,
+   "lat": 3.81,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-6e00bbfa-e72b-5a87-8b27-c7c23fbb1ac5-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 4,
+   "sent": 4.04,
+   "done": 6.84,
+   "lat": 2.8,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-d4dd2661-84b6-57eb-a42e-f13306d1de06-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 5,
+   "sent": 5.04,
+   "done": 6.84,
+   "lat": 1.79,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-f2a92fdb-c070-503b-a86d-bd15bd99c040-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 6,
+   "sent": 6.06,
+   "done": 6.84,
+   "lat": 0.78,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-edee5a07-635e-53ca-aaab-6e1a2ffcf757-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  }
+ ]
+}
