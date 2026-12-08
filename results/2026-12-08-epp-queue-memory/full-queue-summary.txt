@@ -1,0 +1,7 @@
+# Samples taken while the queue held every accepted request (queue == its maximum), before any were dispatched or expired.
+# The run.log 'held' figures cover every sample with queue > 0, which also includes the drain after wake (or TTL expiry).
+# Made with: awk over samples_<case>.txt keeping lines whose queue= equals the case maximum.
+n200_b16 full_queue=200 queue_bytes=15400 samples=24 from=04:46:05 to=04:46:42 rss_first_full_mib=78.6 rss_max_full_mib=84.9 heap_max_full_mib=29.1 goroutines_max_full=563
+n1000_b16 full_queue=1000 queue_bytes=77000 samples=36 from=04:48:28 to=04:49:42 rss_first_full_mib=101.3 rss_max_full_mib=126.0 heap_max_full_mib=52.1 goroutines_max_full=2164
+n200_b65536 full_queue=200 queue_bytes=13119400 samples=40 from=04:51:44 to=04:53:30 rss_first_full_mib=162.0 rss_max_full_mib=180.4 heap_max_full_mib=130.1 goroutines_max_full=564
+n300_b262144 full_queue=255 queue_bytes=66862275 samples=26 from=05:00:19 to=05:00:55 rss_first_full_mib=522.6 rss_max_full_mib=532.6 heap_max_full_mib=485.7 goroutines_max_full=674

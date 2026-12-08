@@ -1,0 +1,19 @@
+# Setting HPA behavior through LLMInferenceService on KServe v0.21.0, 2026-12-08
+
+## CRD rule (kubectl get crd llminferenceservices.serving.kserve.io, v1alpha2 spec.scaling.keda; same in v1alpha1 and the wva/prefill paths)
+!has(self.advanced) || !has(self.advanced.horizontalPodAutoscalerConfig) || size(self.advanced.horizontalPodAutoscalerConfig.name) == 0
+# name is read without has(), so a horizontalPodAutoscalerConfig without name fails evaluation.
+
+## Try 1: advanced.horizontalPodAutoscalerConfig.behavior.scaleDown.stabilizationWindowSeconds: 60, no name
+# kubectl apply --dry-run=server
+The LLMInferenceService "sim-fc" is invalid: spec.scaling.keda: Invalid value: "object": no such key: name evaluating rule: horizontalPodAutoscalerConfig.name must not be set; the controller manages the HPA name
+
+## Try 2: same with name: ""
+# admission accepted it and stored name "" (stored-advanced-name-empty.json), generation 4 observed 4,
+# but the controller's dry-run after merging presets failed the same rule (llmisvc-conditions-name-empty.txt):
+# PresetsCombined=False / Ready=False InvalidRenderedConfig. HPA spec.behavior stayed empty.
+# Reverted by applying the committed manifests/20-* (generation 5, Ready=True).
+
+## Upstream
+# kserve/kserve#6715 (issue) and #6716 (open PR, 2026-11-30): guard optional fields in the CEL rules.
+# master pkg/apis/serving/v1alpha2/llm_inference_service_types.go:624 still has the unguarded rule (checked 2026-12-08).

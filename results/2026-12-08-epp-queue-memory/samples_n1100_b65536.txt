@@ -1,0 +1,15 @@
+04:54:20 queue=0 queue_bytes=0 heap_inuse_mib=54.0 rss_mib=170.3 goroutines=163
+04:54:21 queue=0 queue_bytes=0 heap_inuse_mib=54.7 rss_mib=170.3 goroutines=163
+04:54:23 queue=0 queue_bytes=0 heap_inuse_mib=55.1 rss_mib=170.3 goroutines=163
+04:54:25 queue=0 queue_bytes=0 heap_inuse_mib=55.6 rss_mib=170.3 goroutines=163
+04:54:27 queue=0 queue_bytes=0 heap_inuse_mib=56.0 rss_mib=170.3 goroutines=162
+04:54:28 queue=22 queue_bytes=1443134 heap_inuse_mib=69.4 rss_mib=172.2 goroutines=228
+04:54:30 queue=399 queue_bytes=26173203 heap_inuse_mib=174.5 rss_mib=252.9 goroutines=1274
+04:54:32 queue=816 queue_bytes=53527152 heap_inuse_mib=317.1 rss_mib=389.7 goroutines=2183
+04:54:33 queue=0 queue_bytes=0 heap_inuse_mib=424.7 rss_mib=490.6 goroutines=162
+04:54:37 queue=0 queue_bytes=0 heap_inuse_mib=426.5 rss_mib=491.4 goroutines=162
+04:54:38 queue=0 queue_bytes=0 heap_inuse_mib=428.1 rss_mib=491.7 goroutines=162
+04:54:42 queue=0 queue_bytes=0 heap_inuse_mib=429.3 rss_mib=491.7 goroutines=162
+04:54:46 queue=0 queue_bytes=0 heap_inuse_mib=430.5 rss_mib=492.4 goroutines=162
+04:54:47 queue=0 queue_bytes=0 heap_inuse_mib=431.4 rss_mib=492.4 goroutines=162
+04:54:51 queue=0 queue_bytes=0 heap_inuse_mib=432.4 rss_mib=492.4 goroutines=162

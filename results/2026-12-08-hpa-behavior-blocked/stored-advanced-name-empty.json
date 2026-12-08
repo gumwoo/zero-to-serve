@@ -1,0 +1,1 @@
+{"horizontalPodAutoscalerConfig":{"behavior":{"scaleDown":{"stabilizationWindowSeconds":60}},"name":""},"scalingModifiers":{}}

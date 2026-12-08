@@ -1,0 +1,30 @@
+# EPP memory while requests are held in the flow-control queue, 2026-12-08
+#
+# How: scripts/epp_queue_memory.sh. Per case: wait for 0 replicas, scale keda-operator to 0 so nothing wakes the pool,
+# send N requests at once (scripts/hold_burst.py), hold HOLD_S=20s, scale keda-operator back to 1, and keep sampling the EPP /metrics
+# about once a second until every request has finished.
+# EPP v0.10.0, flowControl on, defaultRequestTTL 120s, maxBytes 64Mi. EPP container: requests memory 500Mi, limits 16Gi.
+# Figures: summary lines in run.log / run-overflow.log, per-second samples in samples_*.txt, client results in burst_*.json.
+#
+# Which cases count for what
+# - n200_b16, n1000_b16: valid. All requests held, all 200 after wake.
+# - n200_b65536: memory while held is valid (queue reached 200, 13.1MB accounted).
+#   The wake failed: all 200 got 503 after ~120s (TTL). Prometheus was failing its liveness probe from 04:46 and was
+#   restarted at 04:53-04:54 (cluster-events.txt), and the HPA logged FailedGetExternalMetric at 04:51:57.
+#   That Prometheus being down caused the failed wake is inferred from these timings, not proven. The 0->1 wake is done by
+#   keda-operator itself, whose logs for that case are gone (a new pod per case). n1000_b16 woke, slowly, while Prometheus was failing probes.
+# - n1100_b65536: invalid. The client lost its connections (1024 RemoteDisconnected, 76 x 500) while the node was CPU-saturated;
+#   the EPP logged 1012 EvictedContextCancelled (epp-drop-summary.txt). Kept only as a record.
+# - n300_b262144 (run-overflow.log, rerun after the cluster recovered): valid. 255 requests filled maxBytes (66.86MB accounted),
+#   the other 45 were rejected at once with 503 (RejectedNoEndpoints in epp-drop-summary.txt; with 0 endpoints a full queue
+#   rejects as RejectedNoEndpoints, processor.go 311-321). The 255 held requests got 200 after wake.
+#
+# Reading
+# - Small bodies: about 2 goroutines per held request (163 -> 2164 for 1000).
+# - Large bodies: RSS grew far more than the accounted queue bytes. n300_b262144: 66.86MB accounted (63.8MiB).
+#   While all 255 sat in the queue, RSS 72.0 -> 522.6-532.6MiB, heap_inuse max 485.7MiB (full-queue-summary.txt), a bit over 7x.
+#   The run.log 'held' maxima (RSS 580.9, heap 521.6) come from the drain after wake, not from holding.
+#   maxBytes limits what the queue accounts, not the EPP's memory.
+#   Where the extra copies come from (Envoy ext_proc body chunks, request parsing) was not traced.
+# - Memory kept rising while the queue was full and no requests arrived (n1000_b16 RSS 101.3 -> 126.0 over 74s). Not explained.
+# - Sampling was meant to be every second, but under CPU saturation one read took up to ~33s, so gaps are uneven.

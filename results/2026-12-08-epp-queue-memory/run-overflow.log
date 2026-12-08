@@ -1,0 +1,5 @@
+== n300_b262144 hold start 05:00:10
+== n300_b262144 release 05:00:30
+{"start_utc": "05:00:13", "n": 300, "prompt_bytes": 262144, "body_bytes": 262205, "send_seconds": 0.8, "codes": {"503": 45, "200": 255}, "max_latency": 68.11}
+summary queue_max=255 queue_bytes_max=66862275 heap_min_before_mib=22.0 heap_min_held_mib=127.2 heap_max_held_mib=521.6 rss_before_mib=72.0 rss_max_held_mib=580.9 goroutines_before=163 goroutines_max_held=741
+ALLDONE

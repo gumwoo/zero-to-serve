@@ -1,0 +1,11 @@
+{
+ "start_utc": "04:51:38",
+ "n": 200,
+ "prompt_bytes": 65536,
+ "body_bytes": 65597,
+ "send_seconds": 0.86,
+ "codes": {
+  "503": 200
+ },
+ "max_latency": 124.82
+}

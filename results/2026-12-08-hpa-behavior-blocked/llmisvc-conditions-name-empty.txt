@@ -1,0 +1,9 @@
+HTTPRoutesReady=True : 
+InferencePoolReady=True : 
+MainWorkloadReady=True : 
+PresetsCombined=False InvalidRenderedConfig: dry-run validation failed after merging configs [Preset:kserve/kserve-config-llm-scheduler, Preset:kserve/kserve-config-llm-router-route, Preset:kserve/kserve-config-llm-template]: spec.scaling.keda: Invalid value: "object": no such key: name evaluating rule: horizontalPodAutoscalerConfig.name must not be set; the controller manages the HPA name
+Ready=False InvalidRenderedConfig: dry-run validation failed after merging configs [Preset:kserve/kserve-config-llm-scheduler, Preset:kserve/kserve-config-llm-router-route, Preset:kserve/kserve-config-llm-template]: spec.scaling.keda: Invalid value: "object": no such key: name evaluating rule: horizontalPodAutoscalerConfig.name must not be set; the controller manages the HPA name
+RouterReady=True : 
+ScalingReady=True : 
+SchedulerWorkloadReady=True : 
+WorkloadsReady=True : 

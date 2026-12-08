@@ -1,0 +1,12 @@
+{
+ "start_utc": "04:54:26",
+ "n": 1100,
+ "prompt_bytes": 65536,
+ "body_bytes": 65597,
+ "send_seconds": 3.03,
+ "codes": {
+  "500": 76,
+  "RemoteDisconnected": 1024
+ },
+ "max_latency": 6.95
+}

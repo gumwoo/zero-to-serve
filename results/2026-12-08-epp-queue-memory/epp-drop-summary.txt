@@ -1,0 +1,3 @@
+# EPP flow-control drop summaries (kubectl logs of the tenant-b EPP, 'Flow control request drop summary'), 2026-12-08
+{"level":"info","ts":1796705674.8989697,"logger":"flow-controller","caller":"internal/processor.go:625","msg":"Flow control request drop summary","poolName":"sim-fc-inference-pool","totalDropped":1020,"counts":{"EvictedContextCancelled":1012,"RejectedOther":8}}
+{"level":"info","ts":1796706018.876529,"logger":"flow-controller","caller":"internal/processor.go:625","msg":"Flow control request drop summary","poolName":"sim-fc-inference-pool","totalDropped":45,"counts":{"RejectedNoEndpoints":45}}
