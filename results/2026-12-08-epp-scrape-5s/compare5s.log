@@ -1,0 +1,23 @@
+== run1 A 00:37:55
+{"start_utc": "00:37:55", "sent": 17, "first200_done": 16.2, "first_req": {"i": 0, "sent": 0.0, "done": 0.13, "lat": 0.13, "code": 503, "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"}, "codes": {"200": 1, "503": 16}}
+pod_created=2026-12-08T00:37:59Z ready=2026-12-08T00:38:11Z
+== run1 B 00:38:52
+{"start_utc": "00:38:53", "sent": 18, "first200_done": 17.84, "first_req": {"i": 0, "sent": 0.0, "done": 17.85, "lat": 17.84, "code": 200, "body": "{\"id\":\"cmpl-5c67c50c-f9ca-5457-8f2f-94a3f9e0328a-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"}, "codes": {"200": 18}}
+pod_created=2026-12-08T00:38:59Z ready=2026-12-08T00:39:10Z
+pod_created=2026-12-08T00:39:08Z ready=2026-12-08T00:39:08Z
+pod_created=2026-12-08T00:39:08Z ready=2026-12-08T00:39:08Z
+== run2 A 00:40:08
+{"start_utc": "00:40:08", "sent": 19, "first200_done": 18.23, "first_req": {"i": 0, "sent": 0.0, "done": 0.05, "lat": 0.05, "code": 503, "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"}, "codes": {"200": 1, "503": 18}}
+pod_created=2026-12-08T00:40:14Z ready=2026-12-08T00:40:25Z
+== run2 B 00:41:13
+{"start_utc": "00:41:14", "sent": 22, "first200_done": 21.99, "first_req": {"i": 0, "sent": 0.0, "done": 21.99, "lat": 21.99, "code": 200, "body": "{\"id\":\"cmpl-a08e07eb-3b73-5b93-9c5a-e8dfd2de17b3-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"}, "codes": {"200": 22}}
+pod_created=2026-12-08T00:41:22Z ready=2026-12-08T00:41:36Z
+pod_created=2026-12-08T00:41:28Z ready=2026-12-08T00:41:28Z
+pod_created=2026-12-08T00:41:28Z ready=2026-12-08T00:41:28Z
+== run3 A 00:42:22
+{"start_utc": "00:42:23", "sent": 19, "first200_done": 18.22, "first_req": {"i": 0, "sent": 0.0, "done": 0.08, "lat": 0.08, "code": 503, "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"}, "codes": {"200": 1, "503": 18}}
+pod_created=2026-12-08T00:42:29Z ready=2026-12-08T00:42:40Z
+== run3 B 00:43:38
+{"start_utc": "00:43:38", "sent": 17, "first200_done": 16.23, "first_req": {"i": 0, "sent": 0.0, "done": 16.23, "lat": 16.23, "code": 200, "body": "{\"id\":\"cmpl-b35725b7-fafd-560a-b519-144341aecdc6-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"}, "codes": {"200": 17}}
+pod_created=2026-12-08T00:43:44Z ready=2026-12-08T00:43:55Z
+ALLDONE

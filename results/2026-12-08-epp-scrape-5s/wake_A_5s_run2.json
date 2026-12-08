@@ -1,0 +1,173 @@
+{
+ "summary": {
+  "start_utc": "00:40:08",
+  "sent": 19,
+  "first200_done": 18.23,
+  "first_req": {
+   "i": 0,
+   "sent": 0.0,
+   "done": 0.05,
+   "lat": 0.05,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  "codes": {
+   "200": 1,
+   "503": 18
+  }
+ },
+ "requests": [
+  {
+   "i": 0,
+   "sent": 0.0,
+   "done": 0.05,
+   "lat": 0.05,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 1,
+   "sent": 1.0,
+   "done": 1.02,
+   "lat": 0.02,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 2,
+   "sent": 2.02,
+   "done": 2.07,
+   "lat": 0.05,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 3,
+   "sent": 3.03,
+   "done": 3.04,
+   "lat": 0.02,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 4,
+   "sent": 4.04,
+   "done": 4.05,
+   "lat": 0.01,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 5,
+   "sent": 5.05,
+   "done": 5.08,
+   "lat": 0.03,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 6,
+   "sent": 6.06,
+   "done": 6.08,
+   "lat": 0.02,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 7,
+   "sent": 7.07,
+   "done": 7.09,
+   "lat": 0.01,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 8,
+   "sent": 8.08,
+   "done": 8.1,
+   "lat": 0.01,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 9,
+   "sent": 9.1,
+   "done": 9.13,
+   "lat": 0.03,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 10,
+   "sent": 10.11,
+   "done": 10.13,
+   "lat": 0.01,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 11,
+   "sent": 11.12,
+   "done": 11.61,
+   "lat": 0.49,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 12,
+   "sent": 12.13,
+   "done": 12.3,
+   "lat": 0.17,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 13,
+   "sent": 13.14,
+   "done": 13.16,
+   "lat": 0.02,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 14,
+   "sent": 14.15,
+   "done": 14.17,
+   "lat": 0.02,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 15,
+   "sent": 15.16,
+   "done": 15.43,
+   "lat": 0.27,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 16,
+   "sent": 16.17,
+   "done": 16.28,
+   "lat": 0.11,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 17,
+   "sent": 17.18,
+   "done": 17.22,
+   "lat": 0.04,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 18,
+   "sent": 18.19,
+   "done": 18.23,
+   "lat": 0.04,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-3658c4d5-4833-5522-9db5-05db727d3fe9-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  }
+ ]
+}

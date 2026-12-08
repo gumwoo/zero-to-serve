@@ -1,0 +1,19 @@
+== run1 A 00:09:57
+{"start_utc": "00:09:57", "sent": 37, "first200_done": 36.43, "first_req": {"i": 0, "sent": 0.0, "done": 0.12, "lat": 0.12, "code": 503, "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"}, "codes": {"200": 1, "503": 36}}
+pod_created=2026-12-08T00:10:23Z ready=2026-12-08T00:10:33Z
+== run1 B 00:11:15
+{"start_utc": "00:11:15", "sent": 40, "first200_done": 39.73, "first_req": {"i": 0, "sent": 0.0, "done": 39.73, "lat": 39.73, "code": 200, "body": "{\"id\":\"cmpl-ffde0ae4-03a7-5980-afd2-83d41ba88a79-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"}, "codes": {"200": 40}}
+pod_created=2026-12-08T00:11:42Z ready=2026-12-08T00:11:54Z
+== run2 A 00:12:37
+{"start_utc": "00:12:37", "sent": 28, "first200_done": 27.3, "first_req": {"i": 0, "sent": 0.0, "done": 0.06, "lat": 0.06, "code": 503, "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"}, "codes": {"200": 1, "503": 27}}
+pod_created=2026-12-08T00:12:52Z ready=2026-12-08T00:13:03Z
+== run2 B 00:13:46
+{"start_utc": "00:13:46", "sent": 37, "first200_done": 37.26, "first_req": {"i": 0, "sent": 0.0, "done": 37.27, "lat": 37.26, "code": 200, "body": "{\"id\":\"cmpl-4d685c0c-35d0-5689-8915-9d1ccdd70a1a-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"}, "codes": {"200": 37}}
+pod_created=2026-12-08T00:14:12Z ready=2026-12-08T00:14:23Z
+== run3 A 00:15:06
+{"start_utc": "00:15:06", "sent": 29, "first200_done": 28.32, "first_req": {"i": 0, "sent": 0.0, "done": 0.25, "lat": 0.24, "code": 503, "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"}, "codes": {"200": 1, "503": 28}}
+pod_created=2026-12-08T00:15:22Z ready=2026-12-08T00:15:35Z
+== run3 B 00:16:16
+{"start_utc": "00:16:17", "sent": 36, "first200_done": 36.3, "first_req": {"i": 0, "sent": 0.0, "done": 36.3, "lat": 36.3, "code": 200, "body": "{\"id\":\"cmpl-5ef9ea4c-2268-5c5d-b739-14cc331fd8fb-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"}, "codes": {"200": 36}}
+pod_created=2026-12-08T00:16:42Z ready=2026-12-08T00:16:53Z
+ALLDONE

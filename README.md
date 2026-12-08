@@ -1,0 +1,75 @@
+# zero-to-serve
+
+쿠버네티스에서 LLM 엔드포인트를 쓰지 않을 때 0개로 줄였다가 요청이 오면 다시 띄우는 멀티테넌트 추론 플랫폼을 오픈소스 조합(KServe, llm-d, KEDA, Kueue)으로 구성하고, 그 과정에서 생기는 문제를 재현하고 측정한 기록이다.
+
+지금은 GPU 없이 kind 단일 노드에서 llm-d-inference-sim으로 제어 경로만 검증한 단계다. 실제 GPU(RTX 4070 Laptop 8GB)에서 vLLM으로 재는 일은 아직 하지 않았다.
+
+## 0개에서 첫 응답까지 얼마나 걸리고, 그동안 요청은 어떻게 되나
+
+KServe v0.21의 `LLMInferenceService`는 KEDA로 0개까지 줄일 수 있다. KServe e2e 테스트(`test_llm_autoscaling_direct_keda_scale_to_zero`)는 llm-d EPP의 요청 비율로 깨우고, 0개일 때 들어온 요청은 실패한다고 전제한다. 테스트 주석에도 "KEDA has no request-buffering activator like Knative"라고 적혀 있다.
+
+그래서 두 구성을 같은 클러스터에 올려 비교했다.
+
+- A는 KServe e2e와 같은 방식이다. KEDA가 `rate(llm_d_epp_request_total + llm_d_epp_request_error_total [1m])`를 보고 깨운다.
+- B는 EPP의 flow control을 켜서 엔드포인트가 0개일 때 요청을 큐에 붙잡아 두고, 큐에 쌓인 요청 수(`llm_d_epp_flow_control_queue_size`)로 깨운다. llm-d-router v0.10.0 코드에도 빈 풀일 때 큐가 "scale-from-zero waiting room" 역할을 한다고 적혀 있다.
+
+클라이언트는 1초마다 요청을 하나씩 병렬로 보내고, 첫 200이 오면 멈춘다. 회차마다 0개로 완전히 내려간 것을 확인하고 40초를 더 기다린 뒤 시작했다. KEDA pollingInterval은 5초, maxReplicas는 3이다.
+
+| EPP 수집 간격 | 구성 | 첫 200까지 (3회) | 그 전에 실패한 요청 | 요청 시작 → Pod 생성 | Pod 생성 → Ready |
+|---|---|---|---|---|---|
+| 30s | A | 36.4 / 27.3 / 28.3s | 503 36 / 27 / 28건 | 26 / 15 / 16s | 10 / 11 / 13s |
+| 30s | B | 39.7 / 37.3 / 36.3s | 0건 | 27 / 26 / 25s | 12 / 11 / 11s |
+| 5s | A | 16.2 / 18.2 / 18.2s | 503 16 / 18 / 18건 | 4 / 6 / 6s | 12 / 11 / 11s |
+| 5s | B | 17.8 / 22.0 / 16.2s | 0건 | 6 / 8 / 6s | 11 / 14 / 11s |
+
+B는 깨어나는 동안의 실패를 없앴다. 붙잡혀 있던 요청은 Pod가 Ready가 되고 1초 안에 처리됐다. 대신 첫 요청은 그동안 응답 없이 기다린다. 30s 간격에서는 36~40초였고, 이보다 timeout이 짧은 클라이언트라면 결국 실패로 바뀐다.
+
+처음에는 B가 감지도 빠를 거라고 예상했는데, 30s 간격에서는 오히려 몇 초 느렸다. Prometheus에 신호가 처음 잡힌 시각과 Pod 생성 시각을 맞춰 보니, 두 구성 모두 다음 수집이 일어난 뒤 3~5초 안에 Pod가 생겼다. 감지 시간은 트리거 종류와 상관없이 다음 수집까지 남은 시간(0~30초)으로 정해졌다. B 회차들은 우연히 매번 tenant-b EPP 수집 직후에 시작해서 22~24초를 기다렸다.
+
+그래서 EPP를 수집하는 job의 간격만 5s로 줄였다(`manifests/prometheus/`). 요청 시작에서 Pod 생성까지가 4~8초로 줄었고, 첫 200까지도 A는 16~18초, B는 16~22초가 됐다. 이제 가장 긴 구간은 Pod 생성에서 Ready까지의 11~14초다. 시뮬레이터는 컨테이너가 시작되고 10ms 안에 포트를 여는데, readinessProbe(주기 1s)가 성공하기까지 왜 10초가 걸리는지는 아직 원인을 찾지 못했다. Unhealthy 이벤트는 없었고, kubelet 기본 로그 수준에서는 단서가 나오지 않았다.
+
+5s 간격에서 B는 세 번 모두 Pod를 3개까지 늘렸다(run3은 `Scaled up ... from 1 to 3` 이벤트로, run1·2는 측정 직후 Pod 목록으로 확인). 같은 부하에서 A는 1개에서 멈췄다. 깨어나는 동안 쌓인 17~22건이 큐 크기 메트릭에 그대로 잡혀서, HPA의 AverageValue 목표값 2를 크게 넘었기 때문으로 보인다. 초당 1건이라 1개면 충분했다. GPU였다면 필요 없는 콜드스타트가 두 번 더 일어나고, 빈 GPU를 빌려 쓰던 잡도 그만큼 밀려났을 것이다. 다음에는 깨우는 신호(큐가 비었는지)와 늘리는 신호(처리 중인 요청 수)를 나눠서 확인할 계획이다.
+
+원자료는 `results/2026-12-08-epp-scrape-30s/`와 `results/2026-12-08-epp-scrape-5s/`에 있다. 회차가 세 번뿐이라 평균은 내지 않았다. Windows 호스트와 Docker VM 사이에 1초 안팎의 시계 차이가 있을 수 있다.
+
+## RAM 16GB PC에서 이 구성이 도는가
+
+Docker Desktop의 WSL2 VM은 별도 설정이 없으면 호스트 메모리의 절반을 쓴다. 이 PC에서는 7.65GiB였다. KServe가 제공하는 v0.21.0 설치 스크립트(llmisvc 의존성, 컨트롤러, Prometheus·KEDA·WVA)를 차례로 실행하고, Kueue v0.21.0과 시뮬레이터 하나를 올렸다. 그 상태에서 kind 노드는 4.16GiB를 썼다(`docker stats`). 빈 클러스터는 683MiB였다.
+
+컨테이너별로 나눠 보면(`scripts/measure.py`, `crictl stats` working set) kube-apiserver가 1.9~2.1GiB로 대부분을 차지했다. 컨트롤러들은 각각 20~110MiB, Prometheus는 220MiB 남짓이었다. CRD가 53개에서 64개로 늘 때 apiserver 메모리는 오히려 줄어서, CRD 수만으로는 설명되지 않는다.
+
+메모리보다 먼저 문제가 된 것은 control plane 지연이었다. 설치 중 etcd의 apply가 166~214ms까지 걸렸고(경고 기준 100ms), controller-manager, scheduler, keda-operator, envoy-gateway가 리더 lease를 갱신하지 못해 재시작했다. 디스크 I/O 때문인지 CPU 경합 때문인지는 아직 가려내지 못했다. 이 문제는 KEDA operator가 리더를 잃었을 때 깨우기가 얼마나 늦어지는지를 확인하는 실험으로 이어갈 수 있다.
+
+## 하다가 걸린 upstream 문제
+
+- KServe v0.21.0 `llmisvc-full-install-with-manifests.sh`가 exit 1로 끝난다. 번들된 `kserve-config-sglang-template`이 제거된 필드 `.Spec.TrustRemoteCode`를 참조해서 웹훅이 거부한다. 이미 보고된 kserve/kserve#6501을 재현한 것이고, 수정 PR #6502·#6537이 열려 있다.
+- `llmisvc-autoscaling-keda-dependency-install.sh`는 설치를 끝낸 뒤 `tmp_overlay: unbound variable`로 exit 1을 낸다. WVA 설치 함수 안에서 건 `trap 'rm -rf "$tmp_overlay"' RETURN`이 함수가 끝난 뒤에도 남아 있다가, 다음 함수가 return할 때 다시 실행되기 때문이다. 이때는 `local` 변수가 이미 사라져 `set -u`에 걸린다. 같은 내용의 이슈는 찾지 못했다.
+- KServe 프리셋의 preStop은 `/bin/sleep 15`인데 llm-d-inference-sim 이미지에는 `/bin/sleep`이 없다. 그래서 스케일 다운 때마다 `FailedPreStopHook`이 나고, drain 대기 없이 바로 종료된다.
+- 0개로 줄어든 상태에서도 `LLMInferenceService`는 `Ready=True`, `MainWorkloadReady=True`를 보고한다. 의도된 동작인지는 확인하지 못했다.
+
+## 재현
+
+kind 클러스터를 만들고, KServe 설치 스크립트를 kind 네트워크에 붙인 리눅스 컨테이너에서 실행했다. Windows의 Git Bash에서는 스크립트가 리눅스 바이너리를 내려받으려 해서 이렇게 했다.
+
+```bash
+kind create cluster --name llmisvc
+kind get kubeconfig --name llmisvc --internal > work/kubeconfig
+docker run -d --name kserve-installer --network kind -v "$PWD/work:/work" debian:bookworm sleep infinity
+# https://github.com/kserve/kserve/tree/v0.21.0/install/v0.21.0 의 스크립트를 work/ 에 받아 둔다
+docker exec kserve-installer bash /work/run.sh /work/llmisvc-full-install-with-manifests.sh
+docker exec kserve-installer bash /work/run.sh /work/llmisvc-autoscaling-keda-dependency-install.sh
+kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases/download/v0.21.0/manifests.yaml
+```
+
+`scripts/run.sh`는 kubectl을 설치하고 `PLATFORM=kubernetes`로 스크립트를 실행하는 래퍼다. 그다음 `manifests/`를 번호 순서대로 적용하고 비교를 돌린다.
+
+```bash
+kubectl apply -f manifests/10-variant-a-keda-request-rate.yaml -f manifests/20-variant-b-flowcontrol-queue.yaml
+scripts/compare.sh results/my-run "" 28590 3
+```
+
+수집 간격 실험을 하려면 Prometheus의 additionalScrapeConfigs secret(`prometheus-kube-prometheus-prometheus-scrape-confg`)을 `manifests/prometheus/additional-scrape-configs-epp-5s.yaml` 내용으로 바꾼다. 같은 job으로 수집되는 cert-manager와 envoy-gateway도 함께 5s가 된다.
+
+## 다음에 볼 것
+
+Pod가 Ready가 되기까지 걸리는 10초의 원인, B에서 깨우는 신호와 늘리는 신호를 나눴을 때의 동작, 그리고 같은 실험을 노트북 GPU의 vLLM으로 옮겼을 때 가중치 로드와 CUDA graph 캡처가 얼마나 더해지는지를 순서대로 볼 생각이다. KServe에 Kueue 연동(`spec.suspend`, kserve/kserve#6191·#6192·#6753)이 들어오면 테넌트 쿼터 실험도 붙인다.
