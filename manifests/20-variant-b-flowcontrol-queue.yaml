@@ -18,11 +18,23 @@ spec:
       initialCooldownPeriod: 0
       idleReplicaCount: 0
       triggers:
+        # Wake only. Requests held while the pool is empty make the queue non-zero, which activates 0 -> 1.
+        # The target is far above any real queue so the HPA never sizes the Deployment from the wake-time
+        # backlog (arrival rate x wake time), which scaled B to maxReplicas when the queue fed the size target.
         - type: prometheus
-          name: epp-queue-or-rate
+          name: epp-queue-wake
           metadata:
             serverAddress: https://prometheus-kube-prometheus-prometheus.monitoring:9090
-            query: '(sum(llm_d_epp_flow_control_queue_size{namespace="{{ .ObjectMeta.Namespace }}"}) or vector(0)) + (sum(rate(llm_d_epp_request_total{namespace="{{ .ObjectMeta.Namespace }}"}[1m])) or vector(0))'
+            query: 'sum(llm_d_epp_flow_control_queue_size{namespace="{{ .ObjectMeta.Namespace }}"}) or vector(0)'
+            threshold: "1000000"
+            activationThreshold: "0"
+            unsafeSsl: "true"
+        # Size. Same request-rate signal as variant A, 2 req/s per replica.
+        - type: prometheus
+          name: epp-request-rate
+          metadata:
+            serverAddress: https://prometheus-kube-prometheus-prometheus.monitoring:9090
+            query: 'sum(rate(llm_d_epp_request_total{namespace="{{ .ObjectMeta.Namespace }}"}[1m])) or vector(0)'
             threshold: "2"
             unsafeSsl: "true"
   model:

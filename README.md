@@ -15,7 +15,7 @@ KServe v0.21의 `LLMInferenceService`는 KEDA로 0개까지 줄일 수 있다. K
 
 클라이언트는 1초마다 요청을 하나씩 병렬로 보내고, 첫 200이 오면 멈춘다. 회차마다 0개로 완전히 내려간 것을 확인하고 40초를 더 기다린 뒤 시작했다. KEDA pollingInterval은 5초, maxReplicas는 3이다.
 
-| EPP 수집 간격 | 구성 | 첫 200까지 (3회) | 그 전에 실패한 요청 | 요청 시작 → Pod 생성 | Pod 생성 → Ready |
+| EPP 수집 간격 | 구성 | 첫 200까지 (회차별) | 그 전에 실패한 요청 | 요청 시작 → Pod 생성 | Pod 생성 → Ready |
 |---|---|---|---|---|---|
 | 30s | A | 36.4 / 27.3 / 28.3s | 503 36 / 27 / 28건 | 26 / 15 / 16s | 10 / 11 / 13s |
 | 30s | B | 39.7 / 37.3 / 36.3s | 0건 | 27 / 26 / 25s | 12 / 11 / 11s |
@@ -23,6 +23,9 @@ KServe v0.21의 `LLMInferenceService`는 KEDA로 0개까지 줄일 수 있다. K
 | 5s | B | 17.8 / 22.0 / 16.2s | 0건 | 6 / 8 / 6s | 11 / 14 / 11s |
 | 5s, startupProbe 1s | A | 21.3 / 9.1 / 7.2s | 503 21 / 9 / 7건 | 5 / 7 / 4s | 16 / 1 / 2s |
 | 5s, startupProbe 1s | B | 14.4 / 9.1 / 6.8s | 0건 | 5 / 6 / 5s | 8 / 3 / 2s |
+| 5s, startupProbe 1s, AI Gateway v1.3.0 | A | 4.1 / 10.1 / 8.1 / 4.0 / 7.1s | 503 4 / 10 / 8 / 4 / 7건 | 2 / 6 / 5 / 2 / 5s | 2 / 2 / 2 / 1 / 1s |
+| 5s, startupProbe 1s, AI Gateway v1.3.0 | B | 12.5 / 10.6 / 11.3 / 14.1 / 12.8s | 0건 | 10 / 8 / 9 / 12 / 9s | 2 / 2 / 2 / 2 / 4s |
+| 위 조건, B 트리거 분리 | B | 10.4 / 15.9 / 10.9 / 10.4 / 9.7 / 10.2 / 7.1 / 5.8 / 6.5 / 3.2s | 0건 | 8 / 12 / 9 / 8 / 8 / 8 / 5 / 4 / 5 / 1s | 2 / 4 / 2 / 2 / 2 / 2 / 2 / 2 / 2 / 2s |
 
 B는 깨어나는 동안의 실패를 없앴다. 붙잡혀 있던 요청은 Pod가 Ready가 되고 1초 안에 처리됐다. 대신 첫 요청은 그동안 응답 없이 기다린다. 30s 간격에서는 36~40초였고, 이보다 timeout이 짧은 클라이언트라면 결국 실패로 바뀐다.
 
@@ -38,9 +41,11 @@ B는 깨어나는 동안의 실패를 없앴다. 붙잡혀 있던 요청은 Pod�
 
 실제 vLLM이라면 가중치 로드와 CUDA graph 캡처가 끝난 뒤에도 0~10초가 더 붙을 것으로 예상하지만, GPU에서 재 보지는 않았다.
 
-5s 간격에서 B는 세 번 모두 Pod를 3개까지 늘렸다(run3은 `Scaled up ... from 1 to 3` 이벤트로, run1·2는 측정 직후 Pod 목록으로 확인). 같은 부하에서 A는 1개에서 멈췄다. 깨어나는 동안 쌓인 17~22건이 큐 크기 메트릭에 그대로 잡혀서, HPA의 AverageValue 목표값 2를 크게 넘었기 때문으로 보인다. 초당 1건이라 1개면 충분했다. startupProbe를 1s로 바꾼 뒤에도 B는 세 번 모두 3개까지 늘었다(`Scaled up ... from 1 to 3` 이벤트). GPU였다면 필요 없는 콜드스타트가 두 번 더 일어나고, 빈 GPU를 빌려 쓰던 잡도 그만큼 밀려났을 것이다. 다음에는 깨우는 신호(큐가 비었는지)와 늘리는 신호(처리 중인 요청 수)를 나눠서 확인할 계획이다.
+5s 간격에서 B는 세 번 모두 Pod를 3개까지 늘렸다. 같은 부하에서 A는 1개에서 멈췄고, 초당 1건이라 1개면 충분했다. 처음에는 깨어나는 동안 쌓인 대기 요청이 큐 크기 메트릭에 잡혀 HPA 목표값 2를 넘었기 때문이라고 봤는데, 원인을 따라가 보니 하나가 더 있었다. 요청을 하나씩 보내며 EPP의 `/metrics`를 직접 읽자 요청 하나에 `llm_d_epp_request_total`이 16씩 올랐다. KServe v0.21.0 설치 스크립트가 넣는 Envoy AI Gateway v1.1.0이 같은 EPP ext_proc 필터를 route match 수(16개)만큼 리스너에 붙여서, 요청 하나가 EPP를 16번 거쳤다. 그래서 트리거에 더한 요청 rate가 16배로 부풀어, 큐가 빈 뒤에도 1분 가까이 목표값을 넘었다([TS-0002](docs/troubleshooting/TS-0002-epp-extproc-filter-duplicated.md)).
 
-원자료는 `results/` 아래 `2026-12-08-epp-scrape-30s/`, `2026-12-08-epp-scrape-5s/`, `2026-12-08-startupprobe-1s/`, `2026-12-08-startupprobe-controlled/`에 있다. 회차가 세 번뿐이라 평균은 내지 않았다. Windows 호스트와 Docker VM 사이에 1초 안팎의 시계 차이가 있을 수 있다.
+AI Gateway를 이 문제가 고쳐진 v1.3.0(KServe master가 쓰는 버전)으로 올리자 과잉 확장은 5회 중 1회로 줄었다. 남은 1회는 큐 때문이었다. KEDA가 0에서 1로 올린 직후 HPA가 계산할 때 대기 요청 9건이 아직 큐에 남아 있었다. 그래서 B의 트리거를 둘로 나눴다. 큐 크기는 깨우는 데만 쓰고(목표값을 아주 크게 줘서 Pod 수 계산에 끼지 않게 했다), Pod 수는 A와 같은 요청 rate로 정한다. 나눈 뒤 10회 중 9회는 큐가 최대 14까지 차도 1개에서 멈췄다. 나머지 1회는 직전 과잉 확장에서 5분이 지나지 않아, HPA가 scale-down 안정화 창(기본 5분)에 남은 권고값 3으로 다시 띄운 것이다. KEDA가 0으로 내린 동안에는 HPA가 계산을 쉬어 이 기록이 지워지지 않는다. 실제 부하로 3개까지 늘린 뒤 0이 되고 30초 만에 요청 4개로 깨우자 3개로 떴고, 5분이 지난 뒤 깨우자 1개로 떴다(`results/2026-12-08-hpa-stabilization/`). 부하가 끝나고 몇 분 안에 다시 들어오는 요청은 그만큼 GPU를 더 잡는다는 뜻이다. 자세한 내용과 회차별 값은 [ADR-0002](docs/adr/0002-hold-requests-in-epp-queue-at-zero.md) 5절에 있다. GPU였다면 과잉 확장 한 번마다 필요 없는 콜드스타트가 두 번 더 일어나고, 빈 GPU를 빌려 쓰던 잡도 그만큼 밀려났을 것이다.
+
+표에서 "AI Gateway v1.3.0"이 붙지 않은 줄은 KServe 설치 스크립트가 넣은 v1.1.0에서 쟀다. 그때는 요청마다 EPP를 16번 거쳤으므로 첫 200까지의 시간에도 그만큼의 지연이 섞여 있을 수 있다(따로 재지 않았다). v1.3.0으로 올린 뒤에는 요청 시작부터 Pod 생성까지 A가 2~6초, B가 8~12초로 벌어졌는데, KEDA 폴링 시점과 Prometheus 수집 시점이 어긋난 결과로 추정할 뿐 확인하지 못했다. 원자료는 `results/` 아래 `2026-12-08-epp-scrape-30s/`, `2026-12-08-epp-scrape-5s/`, `2026-12-08-startupprobe-1s/`, `2026-12-08-startupprobe-controlled/`, `2026-12-08-epp-duplicate-extproc/`, `2026-12-08-aigw-v1.3.0/`, `2026-12-08-split-triggers/`, `2026-12-08-hpa-stabilization/`에 있다. 회차가 적어 평균은 내지 않았다. Windows 호스트와 Docker VM 사이에 1초 안팎의 시계 차이가 있을 수 있다.
 
 ## RAM 16GB PC에서 이 구성이 도는가
 
@@ -56,6 +61,7 @@ Docker Desktop의 WSL2 VM은 별도 설정이 없으면 호스트 메모리의 �
 - `llmisvc-autoscaling-keda-dependency-install.sh`는 설치를 끝낸 뒤 `tmp_overlay: unbound variable`로 exit 1을 낸다. WVA 설치 함수 안에서 건 `trap 'rm -rf "$tmp_overlay"' RETURN`이 함수가 끝난 뒤에도 남아 있다가, 다음 함수가 return할 때 다시 실행되기 때문이다. 이때는 `local` 변수가 이미 사라져 `set -u`에 걸린다. 같은 내용의 이슈는 찾지 못했다.
 - KServe 프리셋의 preStop은 `/bin/sleep 15`인데 llm-d-inference-sim 이미지에는 `/bin/sleep`이 없다. 그래서 스케일 다운 때마다 `FailedPreStopHook`이 나고, drain 대기 없이 바로 종료된다.
 - KServe 프리셋 startupProbe가 `periodSeconds: 10`이라 서버가 이미 응답하고 있어도 Ready가 10초 가까이 늦는다(위 설명). 같은 내용의 이슈는 찾지 못했다. probe 병합과 관련된 이슈로는 kserve/kserve#6379가 열려 있지만 핸들러 종류가 바뀔 때의 문제라 이것과는 다르다.
+- KServe v0.21.0 설치 스크립트가 고정한 Envoy AI Gateway v1.1.0은 InferencePool ext_proc 필터를 route match마다 중복으로 넣는다. 이 클러스터에서는 풀마다 16개가 붙어 요청 하나가 EPP를 16번 거치고, EPP 요청 메트릭도 16배가 됐다. AI Gateway v1.3.0에서 고쳐졌고(theagentrouter/agent-router#2887), KServe master는 이미 v1.3.0을 쓴다([TS-0002](docs/troubleshooting/TS-0002-epp-extproc-filter-duplicated.md)).
 - 0개로 줄어든 상태에서도 `LLMInferenceService`는 `Ready=True`, `MainWorkloadReady=True`를 보고한다. 의도된 동작인지는 확인하지 못했다.
 
 ## 재현
@@ -72,10 +78,11 @@ docker exec kserve-installer bash /work/run.sh /work/llmisvc-autoscaling-keda-de
 kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases/download/v0.21.0/manifests.yaml
 ```
 
-`scripts/run.sh`는 kubectl을 설치하고 `PLATFORM=kubernetes`로 스크립트를 실행하는 래퍼다. 그다음 `manifests/`를 번호 순서대로 적용하고 비교를 돌린다.
+`scripts/run.sh`는 kubectl을 설치하고 `PLATFORM=kubernetes`로 스크립트를 실행하는 래퍼다. 설치가 끝나면 Envoy AI Gateway를 v1.3.0으로 올린다(명령은 [TS-0002](docs/troubleshooting/TS-0002-epp-extproc-filter-duplicated.md) 5절). 그다음 `manifests/`를 번호 순서대로 적용하고, `scripts/epp_count_probe.sh`로 요청 하나에 EPP 카운터가 1씩 오르는지 확인한 뒤 비교를 돌린다.
 
 ```bash
 kubectl apply -f manifests/10-variant-a-keda-request-rate.yaml -f manifests/20-variant-b-flowcontrol-queue.yaml
+scripts/epp_count_probe.sh tenant-b sim-fc 3
 scripts/compare.sh results/my-run "" 28590 3
 ```
 
@@ -83,8 +90,8 @@ scripts/compare.sh results/my-run "" 28590 3
 
 ## 설계 결정과 원인 추적 기록
 
-왜 이 조합을 골랐는지는 [ADR-0001](docs/adr/0001-kserve-llmisvc-with-llm-d.md)에, 0개일 때 요청을 어떻게 다룰지는 [ADR-0002](docs/adr/0002-hold-requests-in-epp-queue-at-zero.md)(아직 제안 상태)에 있다. Ready 10초의 원인을 찾은 과정은 [TS-0001](docs/troubleshooting/TS-0001-startupprobe-delays-ready.md)에 있다. 목록은 [`docs/adr/`](docs/adr/README.md)와 [`docs/troubleshooting/`](docs/troubleshooting/README.md)에 있다.
+왜 이 조합을 골랐는지는 [ADR-0001](docs/adr/0001-kserve-llmisvc-with-llm-d.md)에, 0개일 때 요청을 어떻게 다룰지는 [ADR-0002](docs/adr/0002-hold-requests-in-epp-queue-at-zero.md)(아직 제안 상태)에 있다. Ready 10초의 원인을 찾은 과정은 [TS-0001](docs/troubleshooting/TS-0001-startupprobe-delays-ready.md)에, EPP 요청 카운터가 16배로 오른 원인은 [TS-0002](docs/troubleshooting/TS-0002-epp-extproc-filter-duplicated.md)에 있다. 목록은 [`docs/adr/`](docs/adr/README.md)와 [`docs/troubleshooting/`](docs/troubleshooting/README.md)에 있다.
 
 ## 다음에 볼 것
 
-B에서 깨우는 신호와 늘리는 신호를 나눴을 때의 동작, 그리고 같은 실험을 노트북 GPU의 vLLM으로 옮겼을 때 가중치 로드와 CUDA graph 캡처가 얼마나 더해지는지를 순서대로 볼 생각이다. KServe에 Kueue 연동(`spec.suspend`, kserve/kserve#6191·#6192·#6753)이 들어오면 테넌트 쿼터 실험도 붙인다.
+대기 요청이 많을 때 EPP 메모리가 얼마나 느는지, HPA scale-down 안정화 창을 줄였을 때 위의 재기동 문제와 축소 출렁임이 어떻게 바뀌는지, 그리고 같은 실험을 노트북 GPU의 vLLM으로 옮겼을 때 가중치 로드와 CUDA graph 캡처가 얼마나 더해지는지를 순서대로 볼 생각이다. KServe에 Kueue 연동(`spec.suspend`, kserve/kserve#6191·#6192·#6753)이 들어오면 테넌트 쿼터 실험도 붙인다.

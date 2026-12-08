@@ -5,3 +5,4 @@
 | 번호 | 제목 | 상태 |
 |---|---|---|
 | [TS-0001](TS-0001-startupprobe-delays-ready.md) | 서버가 이미 응답하는데 Pod Ready가 10초 늦다 | 해결 |
+| [TS-0002](TS-0002-epp-extproc-filter-duplicated.md) | 요청 하나에 EPP 요청 카운터가 16씩 오른다 | 해결 |

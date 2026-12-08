@@ -1,0 +1,29 @@
+# tenant-b (B) per run, Prometheus query_range step 1s. queue = sum(llm_d_epp_flow_control_queue_size{namespace="tenant-b"}) or vector(0) ; rate = sum(rate(llm_d_epp_request_total{namespace="tenant-b"}[1m])) or vector(0)
+# queue>0 lists every second the queue sample was non-zero (EPP scraped every 5s). keda_activation = KEDA operator log 'Original Replicas Count: 0, New Replicas Count: 1'.
+run1 queue_max=10 rate_max=0.236 queue>0: 02:24:56=5 02:24:57=5 02:24:58=5 02:24:59=5 02:25:00=5 02:25:01=10 02:25:02=10 02:25:03=10 02:25:04=10 02:25:05=10
+run2 queue_max=8 rate_max=0.200 queue>0: 02:28:41=3 02:28:42=3 02:28:43=3 02:28:44=3 02:28:45=3 02:28:46=8 02:28:47=8 02:28:48=8 02:28:49=8 02:28:50=8
+run3 queue_max=10 rate_max=0.218 queue>0: 02:32:26=5 02:32:27=5 02:32:28=5 02:32:29=5 02:32:30=5 02:32:31=10 02:32:32=10 02:32:33=10 02:32:34=10 02:32:35=10
+run4 queue_max=14 rate_max=0.264 queue>0: 02:36:06=4 02:36:07=4 02:36:08=4 02:36:09=4 02:36:10=4 02:36:11=9 02:36:12=9 02:36:13=9 02:36:14=9 02:36:15=9 02:36:16=14 02:36:17=14 02:36:18=14 02:36:19=14 02:36:20=14
+run5 queue_max=9 rate_max=0.237 queue>0: 02:39:56=4 02:39:57=4 02:39:58=4 02:39:59=4 02:40:00=4 02:40:01=9 02:40:02=9 02:40:03=9 02:40:04=9 02:40:05=9
+# keda_activation (tenant-b):
+2026-12-08T02:25:00Z
+2026-12-08T02:28:45Z
+2026-12-08T02:32:30Z
+2026-12-08T02:36:12Z
+2026-12-08T02:40:00Z
+# keda prometheus query errors (both tenants), operator log of the last 40 min before 02:42:
+time=2026-12-08T02:08:28Z\": net/http
+time=2026-12-08T02:08:28Z\": context deadline exceeded 
+time=2026-12-08T02:09:38Z\": context deadline exceeded 
+time=2026-12-08T02:09:38Z\": context deadline exceeded 
+time=2026-12-08T02:09:41Z\": net/http
+time=2026-12-08T02:09:41Z\": net/http
+time=2026-12-08T02:19:00Z\": context deadline exceeded 
+time=2026-12-08T02:19:00Z\": context deadline exceeded 
+time=2026-12-08T02:21:00Z\": net/http
+time=2026-12-08T02:24:00Z\": net/http
+time=2026-12-08T02:24:01Z\": net/http
+time=2026-12-08T02:36:56Z\": context deadline exceeded 
+time=2026-12-08T02:36:59Z\": context deadline exceeded 
+time=2026-12-08T02:37:00Z\": context deadline exceeded 
+time=2026-12-08T02:37:50Z\": context deadline exceeded 

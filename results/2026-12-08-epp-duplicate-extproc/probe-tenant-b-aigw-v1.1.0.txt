@@ -1,0 +1,4 @@
+# tenant-b/sim-fc epp=pod/sim-fc-kserve-router-scheduler-d4b494b8c-s2254 2026-12-08T02:12:21Z
+req=1 code=200 epp_request_total_delta=16 model_server_success_delta=1 epp_received_log_lines=16
+req=2 code=200 epp_request_total_delta=16 model_server_success_delta=1 epp_received_log_lines=16
+req=3 code=200 epp_request_total_delta=16 model_server_success_delta=1 epp_received_log_lines=16

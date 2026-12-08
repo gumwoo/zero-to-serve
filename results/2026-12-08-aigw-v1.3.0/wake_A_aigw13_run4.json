@@ -1,0 +1,61 @@
+{
+ "summary": {
+  "start_utc": "02:34:14",
+  "sent": 5,
+  "first200_done": 4.04,
+  "first_req": {
+   "i": 0,
+   "sent": 0.0,
+   "done": 0.05,
+   "lat": 0.05,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  "codes": {
+   "200": 1,
+   "503": 4
+  }
+ },
+ "requests": [
+  {
+   "i": 0,
+   "sent": 0.0,
+   "done": 0.05,
+   "lat": 0.05,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 1,
+   "sent": 1.0,
+   "done": 1.01,
+   "lat": 0.01,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 2,
+   "sent": 2.01,
+   "done": 2.04,
+   "lat": 0.03,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 3,
+   "sent": 3.02,
+   "done": 3.03,
+   "lat": 0.01,
+   "code": 503,
+   "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"
+  },
+  {
+   "i": 4,
+   "sent": 4.03,
+   "done": 4.04,
+   "lat": 0.01,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-f459b3b0-bc7e-5f15-b215-031c601b5f60-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  }
+ ]
+}

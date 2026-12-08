@@ -1,0 +1,10 @@
+# Envoy proxy http_filters per listener (config_dump?resource=dynamic_listeners), AI Gateway v1.3.0, Envoy Gateway v1.8.1
+# listener envoy-gateway-proxy-ready-0.0.0.0-19003: 3 http_filters
+envoy.filters.http.health_check
+envoy.filters.http.header_to_metadata
+envoy.filters.http.router
+# listener kserve/kserve-ingress-gateway/http: 4 http_filters
+envoy.filters.http.ext_proc/endpointpicker/sim-opt-inference-pool_tenant-a_ext_proc
+envoy.filters.http.ext_proc/endpointpicker/sim-fc-inference-pool_tenant-b_ext_proc
+envoy.filters.http.header_to_metadata
+envoy.filters.http.router

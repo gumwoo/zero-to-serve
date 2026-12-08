@@ -1,0 +1,5 @@
+# tenant-a/sim-opt epp=pod/sim-opt-kserve-router-scheduler-df4896c48-fmzgc 2026-12-08T02:20:49Z
+req=1 code=503 epp_request_total_delta=0 model_server_success_delta=0 epp_received_log_lines=1
+req=2 code=503 epp_request_total_delta=0 model_server_success_delta=0 epp_received_log_lines=1
+req=3 code=200 epp_request_total_delta=1 model_server_success_delta=1 epp_received_log_lines=1
+req=4 code=200 epp_request_total_delta=1 model_server_success_delta=1 epp_received_log_lines=1

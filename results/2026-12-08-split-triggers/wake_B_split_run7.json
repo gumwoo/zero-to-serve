@@ -1,0 +1,84 @@
+{
+ "summary": {
+  "start_utc": "02:57:40",
+  "sent": 8,
+  "first200_done": 7.11,
+  "first_req": {
+   "i": 0,
+   "sent": 0.0,
+   "done": 7.11,
+   "lat": 7.11,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-34fed792-6b69-550d-b487-0175f692e8c4-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  "codes": {
+   "200": 8
+  }
+ },
+ "requests": [
+  {
+   "i": 0,
+   "sent": 0.0,
+   "done": 7.11,
+   "lat": 7.11,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-34fed792-6b69-550d-b487-0175f692e8c4-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 1,
+   "sent": 1.01,
+   "done": 7.11,
+   "lat": 6.1,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-6b436ea4-cc1e-5a5e-b68c-6c4093a509ac-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 2,
+   "sent": 2.03,
+   "done": 7.11,
+   "lat": 5.08,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-bfbf2448-913a-57d5-ab8d-848a5e415606-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 3,
+   "sent": 3.04,
+   "done": 7.11,
+   "lat": 4.07,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-eab132f3-ed37-5389-bced-92297d1f08d9-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 4,
+   "sent": 4.05,
+   "done": 7.11,
+   "lat": 3.06,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-85323781-77d1-5bc6-940c-037372f6347f-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 5,
+   "sent": 5.06,
+   "done": 7.12,
+   "lat": 2.06,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-b53d1f06-0da9-5c88-b77b-99d4c1b03403-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 6,
+   "sent": 6.07,
+   "done": 7.11,
+   "lat": 1.04,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-ca9cab5d-fa02-5226-a367-f8dedd6ebe32-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  },
+  {
+   "i": 7,
+   "sent": 7.08,
+   "done": 7.12,
+   "lat": 0.04,
+   "code": 200,
+   "body": "{\"id\":\"cmpl-71607e88-64b9-5175-8dbb-d80b75c97076-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"
+  }
+ ]
+}

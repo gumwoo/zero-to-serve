@@ -1,0 +1,9 @@
+# tenant-b (B, one trigger: queue + rate, target 2) before the AI Gateway upgrade (v1.1.0), Prometheus query_range step 1s
+# queue = sum(llm_d_epp_flow_control_queue_size{namespace="tenant-b"}) or vector(0) ; rate = sum(rate(llm_d_epp_request_total{namespace="tenant-b"}[1m])) or vector(0)
+# windows start a few seconds before the client start in compare5s.log / compare.log and cover about 100s
+scrape5s-run1 window=00:38:50-00:40:40 queue_max=18 rate_max=5.25 rate_seconds_over_2.2=55
+scrape5s-run2 window=00:41:10-00:43:00 queue_max=22 rate_max=6.41 rate_seconds_over_2.2=55
+scrape5s-run3 window=00:43:35-00:45:30 queue_max=12 rate_max=4.95 rate_seconds_over_2.2=55
+startupprobe1s-run1 window=01:19:45-01:21:30 queue_max=11 rate_max=4.80 rate_seconds_over_2.2=55
+startupprobe1s-run2 window=01:21:50-01:23:40 queue_max=5 rate_max=2.91 rate_seconds_over_2.2=55
+startupprobe1s-run3 window=01:23:55-01:25:30 queue_max=3 rate_max=2.13 rate_seconds_over_2.2=0

@@ -1,0 +1,16 @@
+# tenant-b (B, split triggers: epp-queue-wake target 1000000 / epp-request-rate target 2), Prometheus query_range step 1s over [client start, +100s]
+# queue = sum(llm_d_epp_flow_control_queue_size{namespace="tenant-b"}) or vector(0) ; rate = sum(rate(llm_d_epp_request_total{namespace="tenant-b"}[1m])) or vector(0)
+run1 start=02:44:42 queue_max=8 rate_max=0.201
+run2 start=02:46:51 queue_max=14 rate_max=0.301
+run3 start=02:49:06 queue_max=8 rate_max=0.200
+run4 start=02:51:17 queue_max=8 rate_max=0.200
+run5 start=02:53:22 queue_max=8 rate_max=0.182
+run6 start=02:55:37 queue_max=8 rate_max=0.200
+run7 start=02:57:40 queue_max=5 rate_max=0.145
+run8 start=02:59:41 queue_max=4 rate_max=0.120
+run9 start=03:01:45 queue_max=4 rate_max=0.128
+run10 start=03:03:44 queue_max=1 rate_max=0.073
+# HPA spec.behavior is empty (kube-controller-manager default downscale stabilization 5m). SuccessfulRescale events in tenant-b at the end of the run (count is aggregated over the event's lifetime):
+2026-12-08T02:40:05Z 9x New size: 3; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: sim-fc-kserve-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+2026-12-08T02:44:52Z 2x New size: 3; reason: 
+2026-12-08T02:45:07Z 1x New size: 1; reason: All metrics below target

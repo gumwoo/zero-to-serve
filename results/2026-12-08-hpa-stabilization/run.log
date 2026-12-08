@@ -1,0 +1,15 @@
+== load start (rps=8 seconds=60) 04:12:26
+{"start_utc": "04:12:28", "send_end_utc": "04:13:28", "sent": 480, "rps": 8.0, "codes": {"200": 480}}
+== load end 04:13:28
+== at zero after load 04:14:38
+== wake1 (inside window) 04:15:08
+{"start_utc": "04:15:09", "sent": 4, "first200_done": 3.97, "first_req": {"i": 0, "sent": 0.0, "done": 3.97, "lat": 3.97, "code": 200, "body": "{\"id\":\"cmpl-c9d8eee0-0a72-599d-8e6e-fa6673c2b562-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"}, "codes": {"200": 4}}
+== wake1 +45s replicas=3 04:15:59
+== at zero after wake1 04:16:26
+== wake2 (outside window, 512s after load end) 04:22:00
+{"start_utc": "04:22:01", "sent": 10, "first200_done": 9.19, "first_req": {"i": 0, "sent": 0.0, "done": 9.19, "lat": 9.19, "code": 200, "body": "{\"id\":\"cmpl-5767d88d-4406-5fa9-8388-638830a04feb-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"}, "codes": {"200": 10}}
+== wake2 +45s replicas=1 04:22:55
+== HPA rescale events tenant-b
+first=2026-12-08T01:24:16Z last=2026-12-08T04:15:20Z 3x New size: 3; reason: 
+first=2026-12-08T04:13:15Z last=2026-12-08T04:13:15Z 1x New size: 3; reason: external metric s1-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: sim-fc-kserve-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+== done 04:22:56

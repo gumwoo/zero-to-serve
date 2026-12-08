@@ -1,0 +1,44 @@
+== run1 A 02:23:04
+{"start_utc": "02:23:04", "sent": 5, "first200_done": 4.07, "first_req": {"i": 0, "sent": 0.0, "done": 0.13, "lat": 0.13, "code": 503, "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"}, "codes": {"200": 1, "503": 4}}
+pod_created=2026-12-08T02:23:06Z ready=2026-12-08T02:23:08Z
+max_replicas_60s_after=1
+== run1 B 02:24:50
+{"start_utc": "02:24:50", "sent": 13, "first200_done": 12.46, "first_req": {"i": 0, "sent": 0.0, "done": 12.46, "lat": 12.46, "code": 200, "body": "{\"id\":\"cmpl-b0843ac5-0a46-53c5-80d9-cc68a909bf7b-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"}, "codes": {"200": 13}}
+pod_created=2026-12-08T02:25:00Z ready=2026-12-08T02:25:02Z
+max_replicas_60s_after=1
+== run2 A 02:26:44
+{"start_utc": "02:26:45", "sent": 11, "first200_done": 10.14, "first_req": {"i": 0, "sent": 0.0, "done": 0.07, "lat": 0.07, "code": 503, "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"}, "codes": {"200": 1, "503": 10}}
+pod_created=2026-12-08T02:26:51Z ready=2026-12-08T02:26:53Z
+max_replicas_60s_after=1
+== run2 B 02:28:37
+{"start_utc": "02:28:37", "sent": 11, "first200_done": 10.55, "first_req": {"i": 0, "sent": 0.0, "done": 10.55, "lat": 10.55, "code": 200, "body": "{\"id\":\"cmpl-3fdca0cc-ad1a-5424-a5cd-8dfcbdfeba16-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"}, "codes": {"200": 11}}
+pod_created=2026-12-08T02:28:45Z ready=2026-12-08T02:28:47Z
+max_replicas_60s_after=1
+== run3 A 02:30:30
+{"start_utc": "02:30:31", "sent": 9, "first200_done": 8.13, "first_req": {"i": 0, "sent": 0.0, "done": 0.41, "lat": 0.4, "code": 503, "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"}, "codes": {"200": 1, "503": 8}}
+pod_created=2026-12-08T02:30:36Z ready=2026-12-08T02:30:38Z
+max_replicas_60s_after=1
+== run3 B 02:32:20
+{"start_utc": "02:32:21", "sent": 12, "first200_done": 11.33, "first_req": {"i": 0, "sent": 0.0, "done": 11.33, "lat": 11.33, "code": 200, "body": "{\"id\":\"cmpl-9643926c-0f13-512d-b51a-2f2771dd20f2-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"}, "codes": {"200": 12}}
+pod_created=2026-12-08T02:32:30Z ready=2026-12-08T02:32:32Z
+max_replicas_60s_after=1
+== run4 A 02:34:14
+{"start_utc": "02:34:14", "sent": 5, "first200_done": 4.04, "first_req": {"i": 0, "sent": 0.0, "done": 0.05, "lat": 0.05, "code": 503, "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"}, "codes": {"200": 1, "503": 4}}
+pod_created=2026-12-08T02:34:16Z ready=2026-12-08T02:34:17Z
+max_replicas_60s_after=1
+== run4 B 02:36:00
+{"start_utc": "02:36:01", "sent": 14, "first200_done": 14.06, "first_req": {"i": 0, "sent": 0.0, "done": 14.06, "lat": 14.05, "code": 200, "body": "{\"id\":\"cmpl-2e039363-ec34-5bad-a04d-20fe1c8ecc74-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"}, "codes": {"200": 14}}
+pod_created=2026-12-08T02:36:13Z ready=2026-12-08T02:36:15Z
+max_replicas_60s_after=1
+== run5 A 02:38:01
+{"start_utc": "02:38:02", "sent": 8, "first200_done": 7.08, "first_req": {"i": 0, "sent": 0.0, "done": 0.08, "lat": 0.07, "code": 503, "body": "inference error: ServiceUnavailable - failed to find endpoint candidates for serving the request"}, "codes": {"200": 1, "503": 7}}
+pod_created=2026-12-08T02:38:07Z ready=2026-12-08T02:38:08Z
+max_replicas_60s_after=1
+== run5 B 02:39:51
+{"start_utc": "02:39:51", "sent": 13, "first200_done": 12.85, "first_req": {"i": 0, "sent": 0.0, "done": 12.85, "lat": 12.85, "code": 200, "body": "{\"id\":\"cmpl-fe110bef-87a4-5fdc-9e0b-3974977f273e-0\",\"model\":\"facebook/opt-125m\",\"object\":\"text_completion\",\"created\":179"}, "codes": {"200": 13}}
+pod_created=2026-12-08T02:40:00Z ready=2026-12-08T02:40:04Z
+max_replicas_60s_after=3
+== HPA rescale events tenant-a
+== HPA rescale events tenant-b
+2026-12-08T02:40:05Z 9x New size: 3; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: sim-fc-kserve-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+ALLDONE
